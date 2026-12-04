@@ -74,8 +74,6 @@
     letter-spacing: 0.02em;
 }
 
-.tour-skip-btn { font-size: var(--fs-xs); }
-
 .tour-title {
     display: inline-block;
     font-size: 24px;
@@ -95,9 +93,9 @@
 
 .tour-nav-row {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     gap: var(--sp-2);
 }
 
-.tour-next-btn { flex: 1; }
+.tour-nav-row .btn[hidden] { display: none; }

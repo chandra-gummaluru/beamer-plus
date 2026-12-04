@@ -140,12 +140,12 @@ function _mount() {
     popover.innerHTML = `
         <div class="tour-pop-header">
             <span class="tour-count"></span>
-            <button class="link tour-skip-btn" aria-label="Skip Tour">Skip</button>
         </div>
         <h3 class="tour-title"></h3>
         <p  class="tour-body"></p>
         <div class="tour-nav-row">
             <button class="btn btn--sm tour-back-btn">Back</button>
+            <button class="btn btn--sm tour-skip-btn" aria-label="Skip Tour">Skip</button>
             <button class="btn btn--sm btn--primary tour-next-btn">Next</button>
         </div>
     `;
@@ -183,7 +183,7 @@ function _mount() {
         title:  popover.querySelector('.tour-title'),
         body:   popover.querySelector('.tour-body'),
         count:  popover.querySelector('.tour-count'),
-        prev, next,
+        prev, next, skip,
     };
 }
 
@@ -198,7 +198,11 @@ function _goto(i) {
     n.count.textContent = `${_step + 1} of ${STEPS.length}`;
     n.title.textContent = step.title;
     n.body.textContent  = step.body;
-    n.prev.style.visibility = _step === 0 ? 'hidden' : '';
+    // Back, Skip and Next sit centred together: a button not needed on this
+    // step (Back on the first, Skip on the last, where Finish ends it) is
+    // taken out of the row rather than left as a gap.
+    n.prev.hidden = _step === 0;
+    n.skip.hidden = last;
     n.next.textContent = last ? 'Finish' : 'Next';
 
     // Resolve target element

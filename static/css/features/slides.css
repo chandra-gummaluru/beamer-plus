@@ -317,8 +317,8 @@ model-viewer { pointer-events: auto !important; }
    small portrait screens, where the navigator already runs along the
    bottom with every tool an icon.) */
 @media not all and (max-width: 1024px) and (orientation: portrait) {
-    body:not(.split-view-active) #slide-nav-foot { flex-direction: row; }
-    body:not(.split-view-active) #slide-nav-foot .slide-nav-tool { flex: 1 1 0; width: auto; min-width: 0; }
+    body:not(.split-view-active) #slide-nav-foot { flex-direction: row; justify-content: center; }
+    body:not(.split-view-active) #slide-nav-foot .slide-nav-tool { flex: 0 0 auto; width: var(--hit-min); height: var(--hit-min); padding: 0; }
     body:not(.split-view-active) #slide-nav-foot .slide-nav-tool span { display: none; }
 }
 /* Edit pressed: the deck's yellow, like the current slide's number. */
