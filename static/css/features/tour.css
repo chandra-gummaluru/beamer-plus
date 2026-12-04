@@ -98,4 +98,6 @@
     gap: var(--sp-2);
 }
 
+/* The buttons shown share the row's full width equally. */
+.tour-nav-row .btn { flex: 1 1 0; min-width: 0; }
 .tour-nav-row .btn[hidden] { display: none; }

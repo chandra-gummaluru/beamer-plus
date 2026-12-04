@@ -198,11 +198,10 @@ function _goto(i) {
     n.count.textContent = `${_step + 1} of ${STEPS.length}`;
     n.title.textContent = step.title;
     n.body.textContent  = step.body;
-    // Back, Skip and Next sit centred together: a button not needed on this
-    // step (Back on the first, Skip on the last, where Finish ends it) is
-    // taken out of the row rather than left as a gap.
+    // The first step offers Skip beside Next; every later one, Back beside
+    // Next (Escape still ends the tour anywhere).
     n.prev.hidden = _step === 0;
-    n.skip.hidden = last;
+    n.skip.hidden = _step !== 0;
     n.next.textContent = last ? 'Finish' : 'Next';
 
     // Resolve target element
