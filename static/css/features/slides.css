@@ -313,6 +313,14 @@ model-viewer { pointer-events: auto !important; }
 #slide-nav-top:not(:has(.btn:not([hidden]))) { display: none; }
 .slide-nav-tool { width: 100%; gap: var(--sp-2); }
 .slide-nav-tool[hidden] { display: none; }
+/* In the column, Edit and Close sit side by side as icons alone. (Not on
+   small portrait screens, where the navigator already runs along the
+   bottom with every tool an icon.) */
+@media not all and (max-width: 1024px) and (orientation: portrait) {
+    body:not(.split-view-active) #slide-nav-foot { flex-direction: row; }
+    body:not(.split-view-active) #slide-nav-foot .slide-nav-tool { flex: 1 1 0; width: auto; min-width: 0; }
+    body:not(.split-view-active) #slide-nav-foot .slide-nav-tool span { display: none; }
+}
 /* Edit pressed: the deck's yellow, like the current slide's number. */
 #session-edit-btn.btn_selected,
 #session-edit-btn.btn_selected:hover {

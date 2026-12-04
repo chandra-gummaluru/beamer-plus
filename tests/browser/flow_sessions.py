@@ -141,7 +141,7 @@ def run():
             rb = rec.bounding_box()
             page.mouse.move(rb["x"] + rb["width"] / 2, rb["y"] + rb["height"] / 2)
             page.mouse.down(); page.wait_for_timeout(1000); page.mouse.up(); page.wait_for_timeout(2000)
-            check("…holding it stops", rec.inner_text().strip() == "Record")
+            check("…holding it stops", rec.inner_text().strip() == "")
 
         # 8. Close session: asks whether to save first (a deck is open).
         menu("end"); page.wait_for_timeout(300); shot("s08-close")

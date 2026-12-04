@@ -119,7 +119,7 @@ function paintRecordButton() {
     btn.classList.toggle('is-paused', !!a && a.paused && !a.stopping);
     btn.classList.toggle('is-stopping', !!a?.stopping);
     if (!a) {
-        if (label) label.textContent = 'Record';
+        if (label) label.textContent = '';   // idle: the icon alone
         // Back to plain Record: disabled again if the editor is open.
         btn.disabled = document.body.classList.contains('edit-mode');
         btn.title = recordingSupported() ? 'Record This Tab' : 'Recording is not supported in this browser';

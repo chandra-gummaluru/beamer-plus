@@ -11,6 +11,8 @@
    a click pauses, a hold stops — the hold fills it with the deck's yellow. */
 #record-btn { position: relative; isolation: isolate; overflow: hidden; }
 #record-btn > span { font-variant-numeric: tabular-nums; }
+/* Idle, the button is the icon alone; a take adds its timer beside it. */
+#record-btn > span:empty { display: none; }
 #record-btn.is-live { --_bd: var(--recording); }
 #record-btn.is-live svg circle[fill] { animation: rec-pulse 1.4s ease-in-out infinite; }
 #record-btn.is-paused svg circle[fill],
